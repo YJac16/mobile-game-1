@@ -1,0 +1,62 @@
+import type { EndingDef } from "@/types/story";
+
+export const endings: EndingDef[] = [
+  {
+    id: "collapse",
+    title: "Collapse",
+    summary: "You planted too much truth in the wrong skulls. The city remembers everything at once.",
+    requiresAll: ["collapse_risk", "planted_vault_self"],
+    priority: 100,
+    sceneId: "ending.collapse",
+  },
+  {
+    id: "mirror",
+    title: "Mirror",
+    summary: "You kept the self you were paid to erase. The Archive has two of you now.",
+    requiresAll: ["mirror_ready", "kept_vault_self"],
+    priority: 90,
+    sceneId: "ending.mirror",
+  },
+  {
+    id: "true_name",
+    title: "True Name",
+    summary: "You kept the Choir's harmony and walked out under your own name.",
+    requiresAll: ["identity_named", "kept_choir_name"],
+    forbids: ["ghost_path"],
+    priority: 85,
+    sceneId: "ending.true_name",
+  },
+  {
+    id: "double_agent",
+    title: "Double Agent",
+    summary: "You planted lies like seeds. Both sides pay you. Neither sleeps.",
+    requiresAny: [["double_agent"], ["planted_handler_lie", "planted_choir_name"]],
+    priority: 80,
+    sceneId: "ending.double_agent",
+  },
+  {
+    id: "kingmaker",
+    title: "Kingmaker",
+    summary: "You sold the leverage. Rhee rises. Your pockets are warm. Your hands are empty.",
+    requiresAny: [["sold_alibi", "favor_rhee"], ["cash_heavy", "sold_alibi"]],
+    forbids: ["ghost_path", "mirror_ready"],
+    priority: 70,
+    sceneId: "ending.kingmaker",
+  },
+  {
+    id: "ghost",
+    title: "Ghost",
+    summary: "You burned every fragment. The rain cannot find you. Neither can you.",
+    requiresAll: ["ghost_path"],
+    requiresAny: [["burned_choir_name"], ["burned_vault_self"]],
+    priority: 60,
+    sceneId: "ending.ghost",
+  },
+  {
+    id: "quiet",
+    title: "Quiet Exit",
+    summary: "No crown. No erasure. You take the next job and pretend the city is only weather.",
+    priority: 1,
+    sceneId: "ending.quiet",
+  },
+];
