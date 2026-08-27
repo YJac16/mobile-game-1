@@ -1,0 +1,19 @@
+{
+  "name": "mobile-game-1",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Sky Hopper — a mobile-first HTML5 tap game",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0 --port 5173",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --host 0.0.0.0 --port 4173",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "devDependencies": {
+    "typescript": "^5.4.0",
+    "vite": "^8.2.2",
+    "vitest": "^4.1.11"
+  }
+}
