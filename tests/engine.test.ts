@@ -102,6 +102,28 @@ describe("scoring and game over", () => {
     expect(s.score).toBe(1);
   });
 
+  it("ends the game when the bird flies into a pipe body", () => {
+    const s = createGame();
+    startGame(s);
+    // Pipe aligned with the bird's X, gap centered high; bird flies low
+    // (below the gap) so it should strike the lower pipe body.
+    s.pipes = [{ x: WORLD.birdX - WORLD.pipeWidth / 2, gapY: 200, scored: false }];
+    s.birdY = 200 + WORLD.pipeGap; // well below the gap
+    s.birdVY = 0;
+    tick(s, 0.001);
+    expect(s.status).toBe("over");
+  });
+
+  it("does NOT end the game when the bird is safely inside the gap", () => {
+    const s = createGame();
+    startGame(s);
+    s.pipes = [{ x: WORLD.birdX - WORLD.pipeWidth / 2, gapY: 300, scored: false }];
+    s.birdY = 300; // dead center of the gap
+    s.birdVY = 0;
+    tick(s, 0.001);
+    expect(s.status).toBe("playing");
+  });
+
   it("ends the game when the bird hits the ground", () => {
     const s = createGame();
     startGame(s);
