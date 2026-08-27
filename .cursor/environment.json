@@ -1,0 +1,11 @@
+{
+  "name": "mobile-game-1",
+  "install": "npm ci",
+  "terminals": [
+    {
+      "name": "dev",
+      "command": "npm run dev"
+    }
+  ],
+  "ports": [5173]
+}
